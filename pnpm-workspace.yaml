@@ -1,0 +1,14 @@
+allowBuilds:
+  '@parcel/watcher': false
+  unrs-resolver: false
+
+# Transitive dependencies pinned to vulnerable ranges upstream; remove once upstream updates:
+# - glob: GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c
+# - minimatch: GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4
+# - parse5: GHSA-wp8c-jm64-5g84
+# - serialize-javascript: GHSA-5c6j-r48x-rmvq, GHSA-qj8w-gfj5-8c6v, GHSA-m5mm-p8h7-m29v
+overrides:
+  'glob@>=9.0.0 <=14.0.5': ^14.0.6
+  'minimatch@>=7.0.0 <=11.0.7': ^11.0.8
+  'parse5@>=7.0.0 <8.1.1': ^8.1.1
+  'serialize-javascript@<7.1.3': ^7.1.3
