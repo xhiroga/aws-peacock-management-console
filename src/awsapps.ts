@@ -8,7 +8,6 @@ import { updateAccounts, toAccountNameAndId } from './lib/util'
 let accounts: Account[] = []
 
 const repositoryProps: RepositoryProps = {
-  browser: chrome || browser,
   storageArea: 'local',
 }
 const accountsRepository = new AccountsRepository(repositoryProps)

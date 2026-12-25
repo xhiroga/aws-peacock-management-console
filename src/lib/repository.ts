@@ -1,7 +1,6 @@
-import { BrowserStorage, Browser, StorageArea } from './browser-storage'
+import { BrowserStorage, StorageArea } from './browser-storage'
 
 export type RepositoryProps = {
-  browser: Browser
   storageArea: StorageArea
 }
 export class Repository {
@@ -9,8 +8,7 @@ export class Repository {
   key: string
 
   constructor(key: string, props: RepositoryProps) {
-    const { browser, storageArea } = props
-    this.storage = new BrowserStorage<string>(browser, storageArea)
+    this.storage = new BrowserStorage<string>(props.storageArea)
     this.key = key
   }
 

@@ -3,7 +3,6 @@ import { RepositoryProps } from './lib/repository'
 import { parseConfigList } from './lib/util'
 
 const repositoryProps: RepositoryProps = {
-  browser: chrome || browser,
   storageArea: 'local',
 }
 const configRepository = new ConfigRepository(repositoryProps)

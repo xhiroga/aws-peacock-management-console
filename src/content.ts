@@ -15,7 +15,6 @@ const AWSUI_COLOR_GRAY_300 = '#d5dbdb'
 const AWSUI_COLOR_GRAY_900 = '#16191f'
 
 const repositoryProps: RepositoryProps = {
-  browser: chrome || browser,
   storageArea: 'local',
 }
 const configRepository = new ConfigRepository(repositoryProps)
