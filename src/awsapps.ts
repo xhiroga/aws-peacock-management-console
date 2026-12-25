@@ -33,7 +33,7 @@ const observeApp = (onSubtreeUpdated: OnSubtreeUpdated) => {
 
 const saveAccountNameIfAwsAccountSelected = (callback: () => void) => {
   try {
-    const accountListCells = document.querySelectorAll<HTMLButtonElement>('[data-testid="account-list-cell"]');
+    const accountListCells = document.querySelectorAll<HTMLElement>('[data-testid="account-list-cell"]');
     const queriedAccounts = Array.from(accountListCells).map(toAccountNameAndId).filter(account => account !== null) as Account[];
     accounts = updateAccounts(accounts, queriedAccounts)
     // When opening the Management Console from the AWS access portal, it navigates to https://*.awsapps.com/start/#/console. This condition ensures that accounts are not reset.
@@ -46,4 +46,5 @@ const saveAccountNameIfAwsAccountSelected = (callback: () => void) => {
   }
 }
 
+saveAccountNameIfAwsAccountSelected(() => {})
 observeApp(saveAccountNameIfAwsAccountSelected)

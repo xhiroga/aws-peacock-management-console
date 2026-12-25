@@ -54,3 +54,30 @@ test('toAccountNameAndId works', () => {
 
   expect(actual).toEqual(expected);
 });
+
+test('toAccountNameAndId works with Cloudscape table row in AWS access portal', () => {
+  const expected = {
+    accountName: 'Dev',
+    accountId: '123456789012',
+  }
+
+  const table = document.createElement('table');
+  table.innerHTML = `
+<tbody>
+  <tr>
+    <th scope="row">
+      <div data-testid="account-list-cell" role="button" tabindex="0">
+        <div>Dev</div>
+      </div>
+    </th>
+    <td>
+      <a data-testid="account-federation-link" href="#/console?account_id=123456789012&referrer=accessPortal">123456789012</a>
+    </td>
+    <td>test@example.com</td>
+  </tr>
+</tbody>`;
+  const cell = table.querySelector<HTMLElement>('[data-testid="account-list-cell"]') as HTMLElement;
+  const actual = toAccountNameAndId(cell);
+
+  expect(actual).toEqual(expected);
+});

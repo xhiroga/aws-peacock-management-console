@@ -42,10 +42,6 @@ const waitForElement = async (selector: string, timeout: number): Promise<HTMLEl
   throw new Error(`Element ${selector} not found after ${timeout}ms`);
 }
 
-const getOriginalAccountMenuButtonBackground = () => {
-  return selectElement('span[data-testid="account-menu-button__background"]')
-}
-
 const getAccountId = async (): Promise<string | null> => {
   try {
     const accountDetailMenu = await waitForElement('div[data-testid="account-detail-menu"]', 10000)
@@ -183,9 +179,13 @@ const updateNavigationStyle = (
   // 5. Instead of specifying `path`, `g`, `circle` individually, use `svg > *`.
   // 6. DO NOT USE `area-label`as a selector. Its value is NOT stable and may change depending on the user's language settings.
   const css = `
+  header[data-testid="awsc-nav-header"] > div[role="img"],
   header[data-testid="awsc-nav-header"] > nav {
     background-color: ${navigationBackgroundColor} !important;
+    border-color: ${navigationBackgroundColor} !important;
   }
+  #amazon-q-left-drawer-trigger-container svg > *,
+  span[data-testid="q-gen-ai-icon"] svg > *,
   button[data-testid="aws-services-list-button"],
   button[data-testid="aws-services-list-button"] *,
   button[data-testid="awsc-concierge-open-search-button"] > svg > *,
@@ -194,6 +194,7 @@ const updateNavigationStyle = (
   span[data-testid="awsc-nav-support-menu-button"] svg > *,
   span[data-testid="awsc-nav-quick-settings-button"] svg > *,
   button[data-testid="awsc-nav-more-menu"],
+  button[data-testid="awsc-nav-more-menu"] svg > *,
   div[data-testid="awsc-account-info-tile"] *,
   /* Since the favorite bar has no id or data-testid, specify the sibling element */
   /* Specify <span> to avoid side effects since text in tooltip is specified with <h5> <p> */
@@ -201,22 +202,27 @@ const updateNavigationStyle = (
   {
     color: ${foregroundColor} !important;
   }
+  div[data-testid="awsc-account-info-tile"] div[data-testid],
   div[data-testid="awsc-account-info-tile"] > div > div[data-testid] span {
     background: transparent !important;
   }
+  div[data-testid="awsc-account-info-tile"] *::before,
+  div[data-testid="awsc-account-info-tile"] *::after {
+    box-shadow: none !important;
+    background: transparent !important;
+  }
   @media only screen and (min-width: 620px) {
-    ${accountMenuButtonBackgroundColorEnabled ||
-      getOriginalAccountMenuButtonBackground()
+    ${accountMenuButtonBackgroundColorEnabled
       ? ''
       : 'button[data-testid="more-menu__awsc-nav-account-menu-button"] *,'
     }
     button[data-testid="more-menu__awsc-nav-regions-menu-button"] > span > *,
-    #awsc-nav-header > nav > div:nth-child(2) > div > ol > li > a > div > span
+    #awsc-top-level-nav ~ div > div > ol > li > a > div > span
     {
       color: ${foregroundColor} !important;
     }
-    #awsc-nav-header > nav > div:nth-child(2) > div > ol > li > a:hover,
-    #awsc-nav-header > nav > div:nth-child(2) > div > ol > li > a[style*=fixed]
+    #awsc-top-level-nav ~ div > div > ol > li > a:hover,
+    #awsc-top-level-nav ~ div > div > ol > li > a[style*=fixed]
     {
       background-color: ${navigationBackgroundColor} !important;
     }
