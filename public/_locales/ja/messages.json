@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "AWS Peacock Management Console"
+  },
+  "extDescription": {
+    "message": "AWS マネジメントコンソールのヘッダー・フッター・favicon (◣) をアカウント・ロール・リージョン別に色分け。IAM Identity Center (旧 AWS SSO)・マルチセッション対応。"
+  }
+}

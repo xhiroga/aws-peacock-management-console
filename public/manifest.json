@@ -1,10 +1,18 @@
 {
   "manifest_version": 3,
-  "name": "AWS Peacock Management Console",
-  "description": "Browser Extension to change color of AWS Management Console, by Account ID",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "description": "__MSG_extDescription__",
   "version": "2.21",
   "icons": {
     "128": "icons/128.png"
+  },
+  "action": {
+    "default_icon": {
+      "128": "icons/128.png"
+    },
+    "default_title": "__MSG_extName__",
+    "default_popup": "popup.html"
   },
   "permissions": ["storage"],
   "content_scripts": [

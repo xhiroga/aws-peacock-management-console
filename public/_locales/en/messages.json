@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "AWS Peacock Management Console"
+  },
+  "extDescription": {
+    "message": "Color-code AWS Management Console header, footer & favicon by Account, Role & Region. Full IAM Identity Center & Multi-session."
+  }
+}

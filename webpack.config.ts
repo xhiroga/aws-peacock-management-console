@@ -8,6 +8,7 @@ const config: Configuration = {
     content: path.join(srcDir, 'content.ts'),
     options: path.join(srcDir, 'options.ts'),
     awsapps: path.join(srcDir, 'awsapps.ts'),
+    popup: path.join(srcDir, 'popup.ts'),
   },
   output: {
     path: path.join(__dirname, 'dist'),

@@ -7,6 +7,7 @@ import {
   ConfigRepository,
   Environment,
 } from './lib/config-repository'
+import { observeAndBadgeFavicons } from './lib/favicon'
 import { RepositoryProps } from './lib/repository'
 import { AWS_IAM_ROLE_NAME_PATTERN, parseConfigList, patchAccountName, selectElement } from './lib/util'
 
@@ -87,7 +88,7 @@ const getUsername = async (): Promise<string | null> => {
   }
 }
 
-const isEnvMatch = (env: Environment, accountId: string, region: string, username: string | null) => {
+const isEnvMatch = (env: Environment, accountId: string, region: string | null | undefined, username: string | null) => {
   const isAccountMatch = String(env.account) === accountId
   const isRegionMatch = env.region ? env.region === region : true
   const isUsernameMatch = env.usernamePattern ? username && new RegExp(env.usernamePattern).test(username) : true
@@ -97,7 +98,7 @@ const isEnvMatch = (env: Environment, accountId: string, region: string, usernam
 const findConfig = (
   configList: ConfigList,
   accountId: string,
-  region: string,
+  region: string | null | undefined,
   username: string | null
 ): Config | undefined =>
   configList.find((config: Config) => {
@@ -255,71 +256,13 @@ const updateAccountMenuButtonStyle = (
   insertStyleTag(css, 'update-account-menu-button-style')
 }
 
-const readFileAsDataURL = (blob: Blob): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      if (reader.error) {
-        reject(reader.error);
-      } else {
-        resolve(reader.result as string);
-      }
-    };
-    reader.readAsDataURL(blob);
-  });
-}
-
-const createFaviconWithBadge = async (
-  href: string,
-  badgeColor: string
-): Promise<HTMLLinkElement | null> => {
-  try {
-    const response = await fetch(href);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch favicon: ${response.status} ${response.statusText}`);
-    }
-
-    const blob = await response.blob();
-    const base64EncodedOriginalFavicon = await readFileAsDataURL(blob);
-
-    const updatedFavicon = `
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <image href="${base64EncodedOriginalFavicon}" width="24" height="24"/>
-        <polygon points="0,12 0,24 12,24" fill="${badgeColor}"/>
-      </svg>
-    `;
-    const base64EncodedUpdatedFavicon = window.btoa(updatedFavicon);
-    const dataUri = `data:image/svg+xml;base64,${base64EncodedUpdatedFavicon}`;
-
-    const link = document.createElement('link');
-    link.setAttribute('type', 'image/x-icon');
-    link.setAttribute('rel', 'icon');
-    link.setAttribute('href', dataUri);
-    return link;
-  } catch (error) {
-    console.error(error);
-    return null;
-  }
-};
-
-const updateFavicon = async (badgeColor: string) => {
-  const faviconLinks = document.querySelectorAll<HTMLLinkElement>('link[rel*="icon"]');
-  faviconLinks.forEach(async (link) => {
-    if (!link.href) return;
-    const faviconWithBadge = await createFaviconWithBadge(link.href, badgeColor);
-    if (faviconWithBadge) {
-      link.replaceWith(faviconWithBadge);
-    }
-  });
-};
-
 const updateStyle = (style: Config['style']) => {
   if (style.navigationBackgroundColor) {
     updateNavigationStyle(
       style.navigationBackgroundColor,
       style.accountMenuButtonBackgroundColor !== undefined
     );
-    updateFavicon(style.navigationBackgroundColor);
+    observeAndBadgeFavicons(style.navigationBackgroundColor);
   }
   if (style.accountMenuButtonBackgroundColor) {
     updateAccountMenuButtonStyle(style.accountMenuButtonBackgroundColor);
@@ -331,7 +274,7 @@ const run = async () => {
   const accountId = await getAccountId()
   const region = getRegion()
   const username = await getUsername()
-  if (configList && accountId && region) {
+  if (configList && accountId) {
     const config = findConfig(configList, accountId, region, username)
     if (config?.style) {
       updateStyle(config?.style)
@@ -349,7 +292,10 @@ const run = async () => {
   }
 }
 
-// Some AWS services dynamically rewrite favicons, so need to wait.
-window.addEventListener('load', () => {
-  run();
-});
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', () => {
+    void run()
+  })
+} else {
+  void run()
+}
