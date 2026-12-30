@@ -139,7 +139,8 @@ window.onload = async () => {
   if (textArea === null || saveButton === null || savedMessage === null || errorMessage === null) {
     return
   }
-  textArea.value = (await configRepository.get()) ?? sampleConfig
+  const savedConfig = await configRepository.get()
+  textArea.value = savedConfig ?? sampleConfig
   sample.value = sampleConfig
 
   saveButton.onclick = () => {
